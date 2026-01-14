@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>正在跳转支付...</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
+        .loader { font-size: 20px; color: #ff5000; }
+    </style>
+</head>
+<body>
+    <div class="loader">正在为您跳转到淘宝店铺...</div>
+    <p>如果未自动跳转，请<a id="link" href="#">点击这里</a></p>
+
+    <script>
+        // ================= 配置区域 =================
+        
+        // 这里填你淘宝“1元商品”的链接
+        const taobaoBaseUrl = "https://item.taobao.com/item.htm?id=你的商品ID"; 
+
+        // ===========================================
+
+        // 获取网址里的参数
+        const urlParams = new URLSearchParams(window.location.search);
+        const amount = urlParams.get('amount') || 1; // 获取金额，默认1
+        const userId = urlParams.get('user') || '未知用户'; // 获取对方网站的用户ID
+
+        // 拼接淘宝链接
+        // 注意：淘宝网页版不支持直接通过链接填数量，但在手机App里
+        // 我们可以利用skuId或者让用户自己填数量
+        // 最简单的办法是跳转过去，让用户自己拍数量
+        
+        // 最终跳转链接
+        const finalUrl = taobaoBaseUrl;
+
+        // 设置点击链接
+        document.getElementById('link').href = finalUrl;
+
+        // 提示信息
+        document.querySelector('.loader').innerHTML = 
+            `检测到充值金额：${amount} 元<br>请在淘宝购买数量填写：<b>${amount}</b>`;
+
+        // 延时1秒后自动跳转
+        setTimeout(() => {
+            window.location.href = finalUrl;
+        }, 1500);
+    </script>
+</body>
+</html>
